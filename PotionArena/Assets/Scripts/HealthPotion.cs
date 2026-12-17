@@ -1,18 +1,9 @@
-using UnityEngine;
-
-// INCREASES THE VALUE: oyuncu iksiri alinca cani artar, iksir yok olur.
-public class HealthPotion : MonoBehaviour
+// CHILD CLASS: Pickup'tan miras alir. Cani ARTIRIR.
+public class HealthPotion : Pickup
 {
-    [SerializeField] private int healAmount = 25;
-
-    // Collider'in "Is Trigger" kutusu isaretli olmali.
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-        if (player != null)
-        {
-            player.Heal(healAmount);
-            Destroy(gameObject);
-        }
+        base.Apply(player);   // once Pickup'in Apply'i calisir (Console'a yazar)
+        player.Heal(amount);  // sonra cani artirir
     }
 }

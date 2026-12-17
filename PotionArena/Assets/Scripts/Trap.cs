@@ -1,17 +1,9 @@
-using UnityEngine;
-
-// DECREASES THE VALUE: oyuncu bu tuzaga degince cani azalir.
-public class Trap : MonoBehaviour
+// CHILD CLASS: Pickup'tan miras alir. Cani AZALTIR.
+// Trap objelerinde Inspector'da destroyOnTouch kapali, tuzak yok olmaz.
+public class Trap : Pickup
 {
-    [SerializeField] private int damage = 20;
-
-    // Collider'in "Is Trigger" kutusu isaretli olmali.
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-        if (player != null)
-        {
-            player.TakeDamage(damage);
-        }
+        player.TakeDamage(amount);
     }
 }
