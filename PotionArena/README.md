@@ -8,6 +8,7 @@ Potion Arena is a small 3D Unity game. The player moves a cube around an arena w
 - **Protected value** = `Health` (property with a guard: never below 0, never above max health; `IsAlive` is a calculated property)
 - **Decreases it** = `Trap` (spike trap, calls `TakeDamage`)
 - **Increases it** = `HealthPotion` (pickup, calls `Heal`)
+- **Base class** = `Pickup` (Trap and HealthPotion inherit from it and override `Apply`)
 - **Data class** = `PlayerStats(playerName, maxHealth, moveSpeed)` (created with `new` in `PlayerController.Start()`)
 
 ## Controls
